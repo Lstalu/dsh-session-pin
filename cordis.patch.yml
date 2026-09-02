@@ -1,0 +1,10 @@
+# dsh-session-pin bundle patch
+#
+# This is the `dsh.bundle.patch` layer of the plugin package. When the plugin
+# is installed into a profile (e.g. `dsh plugin --profile web add <this>` or by
+# adding it to the profile's `dsh.profile.bundles`), the profile boot merges
+# this patch and mounts the plugin row, which registers its web `dsh.client`
+# half into the running DSH web app.
+- insert:
+    - id: dsh-session-pin
+      name: 'dsh-session-pin'
