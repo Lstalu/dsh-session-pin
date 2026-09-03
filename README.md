@@ -8,12 +8,20 @@ A **DSH web plugin + a tiny patch to the official workspace browser**. DSH's wor
 
 1. A real, packaged **plugin** (`dsh.client` → `lib/client.js`) that:
    - renders a **「管理工作区」 (Manage workspace)** button in the workspace header (left of search/view/add);
-   - opens a **manage panel** (in the `shell.overlay` slot) listing all sessions with a pin/unpin toggle;
-   - exposes a window-scoped pin store `window.__dspSessionPin` (`get / toggle / subscribe / open / close`), persisted to `localStorage` and broadcasting a `dsp:session-pin` window event;
-   - its **server half** (`lib/index.js`) auto-reapplies the tiny patch on every `dsh web` start, so it survives DSH upgrades (guarded, never corrupts).
+   - opens a **manage panel** (in the `shell.overlay` slot) listing all sessions with pin/unpin, **AI rename**, and per-session auto-rename opt-out;
+   - exposes a window-scoped store `window.__dspSessionPin` (`pin toggle`, `auto-rename toggle`, per-session opt-out, persist + broadcast);
+   - its **server half** (`lib/index.js`) auto-reapplies the tiny patch on every `dsh web` start, and exposes `POST /dsh-session-pin/retitle` so the panel can ask the host to **regenerate a session's title from its content** (DSH `sessionTitle.refresh` → configured LLM).
 2. A **small patch** to `@deepseek-ai/dsh-client-ui-workspace/lib/client.js` that:
    - renders the 「管理工作区」 button calling `window.__dspSessionPin.open()`;
    - orders the list **pinned-first, then newest-first** (both pinned and unpinned follow recency, so a freshly-created session appears right below the pinned ones).
+
+### AI re-title (auto + manual)
+- The manage panel has a **global switch** (default **off**): when on, sessions with **no new message for over 1 day** are auto re-titled from their content (runs DSH's LLM title provider via `sessionTitle.refresh`).
+- Each session row has an **「AI」 button** to re-title it immediately (regardless of age).
+- Each session row has an **opt-out toggle**: turn it on to stop that one session from being auto re-titled (even if it passes 1 day).
+- "Over 1 day" is measured from the session's **last message time** (`updatedAt`).
+
+> The auto/manual re-title calls the host bridge (`/dsh-session-pin/retitle`) which runs DSH's built-in **content-based** title generation — the name is model-generated from the conversation, matching DSH's own automatic titles. Requires a registered LLM title provider (the shipped `dsh-session-title-*-llm` plugins) and a model to be configured.
 
 > ⚠️ This is a **plugin + patch**, not a pure plugin. The one required patch is version-specific (tested against DSH `0.1.0-rc.7`). If the official bundle changed incompatibly, the auto-patch **aborts loudly and writes nothing** rather than silently corrupting.
 
@@ -21,12 +29,15 @@ A **DSH web plugin + a tiny patch to the official workspace browser**. DSH's wor
 
 ## 中文
 
-把左侧「工作区」会话列表里的对话**置顶**，并让每个分组都按最近更新排序。
+把左侧「工作区」会话列表里的对话**置顶**，并让每个分组都按最近更新排序；还能**按内容给会话重新命名（AI）**。
 
-- 工作区标题右侧出现一个 **⚙ 管理工作区** 按钮；点开面板即可对任意会话置顶/取消置顶。
+- 工作区标题右侧出现一个 **⚙ 管理工作区** 按钮；点开面板即可对任意会话置顶/取消置顶、**AI 重命名**、单独停用某会话的自动重命名。
 - 排序：置顶会话在顶部，**置顶与非置顶都按最近更新（最新在前）**排序；置顶项自身也随时序更新，新建的会话会出现在置顶区下方。
-- 置顶状态存 `localStorage`，刷新/重启后保留。
-- 插件服务端每次启动会**幂等重放官方补丁**（`lib/patch-official.mjs`），升级 DSH 后自动恢复；版本对不上会**安全中止**，绝不静默打坏。
+- **AI 重命名**：面板顶部有一个**全局开关（默认关）**。开启后，**超过 1 天没有新消息**的会话会自动按内容重新命名（复用 DSH 的 LLM 标题生成 `sessionTitle.refresh`）；每个会话行有 **「AI」按钮**随时手动重命名，以及一个**停用开关**（打开后该会话即使超 1 天也不会被自动重命名）。
+- “超过 1 天”按**最后一条消息时间**（`updatedAt`）算。
+- 置顶/开关/停用状态存 `localStorage`，刷新/重启后保留。
+- 插件服务端每次启动会**幂等重放官方补丁**；并提供 `POST /dsh-session-pin/retitle` 桥接，让面板能把“按内容重新命名”的请求交给主机（由你配置的模型生成新标题）。
+
 
 ---
 

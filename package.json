@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-pin",
-  "version": "0.1.0",
-  "description": "DSH web plugin: pin conversations (置顶) to the top of each workspace group inside the left workspace list.",
+  "version": "0.2.0",
+  "description": "DSH web plugin: pin conversations (缃《) to the top of each workspace group inside the left workspace list.",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -38,3 +38,4 @@
   },
   "license": "MIT"
 }
+
