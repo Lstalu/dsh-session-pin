@@ -61,6 +61,8 @@ This plugin is **high-permission** by design, and DSH STORE classifies it as a `
 
 > 中文：该插件**包含对官方 bundle 的补丁**（写文件 + 运行 `node --check`），且提供本地 `retitle` 路由调用 LLM 重命名——因此属于**高权限 / 用户逐次确认**类别。补丁带种子校验、版本不符会**安全中止**；浏览器状态仅存于本机 `localStorage`；不访问凭据、不外联。
 
+**Acceptance evidence** (install / config-synthesis / uninstall on a disposable profile) is recorded in [`docs/acceptance.md`](docs/acceptance.md).
+
 ---
 
 ## Structure
