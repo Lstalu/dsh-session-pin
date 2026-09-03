@@ -38,6 +38,28 @@ A **DSH web plugin + a tiny patch to the official workspace browser**. DSH's wor
 - 置顶/开关/停用状态存 `localStorage`，刷新/重启后保留。
 - 插件服务端每次启动会**幂等重放官方补丁**；并提供 `POST /dsh-session-pin/retitle` 桥接，让面板能把“按内容重新命名”的请求交给主机（由你配置的模型生成新标题）。
 
+---
+
+## Permissions & security (权限与风险披露)
+
+This plugin is **high-permission** by design, and DSH STORE classifies it as a `user-reviewed` (per-install confirm) plugin rather than auto-approved:
+
+- **Patches the official DSH bundle** at boot: `lib/patch-official.mjs` reads/writes
+  `@deepseek-ai/dsh-client-ui-workspace/lib/client.js` (node `fs`), backs it up
+  (`*.bak-session-pin`), and runs `node --check` on the result (node `child_process`).
+  It is **seed-guarded** (aborts loudly on version mismatch — never silently corrupts) and
+  **idempotent** (skips when already patched). This is the only way to add an ordering/menu
+  hook to a workspace list that exposes no plugin extension point.
+- **Binds a local HTTP route** `POST /dsh-session-pin/retitle` on the DSH web server (loopback).
+  It resolves a session id and calls DSH's `sessionTitle.refresh(session)` — the configured LLM
+  title provider — to re-title a conversation from its content. No credentials, no external host,
+  no reads outside the DSH install.
+- **Browser state** is per-browser `localStorage` only (pins, auto-rename toggle, opt-outs);
+  nothing is sent anywhere. The manage panel lives in `shell.overlay`.
+- **Failure bounds**: the patch writes nothing on version mismatch; the retitle route returns
+  400/404/500 without side effects on bad input; the server half never breaks DSH boot.
+
+> 中文：该插件**包含对官方 bundle 的补丁**（写文件 + 运行 `node --check`），且提供本地 `retitle` 路由调用 LLM 重命名——因此属于**高权限 / 用户逐次确认**类别。补丁带种子校验、版本不符会**安全中止**；浏览器状态仅存于本机 `localStorage`；不访问凭据、不外联。
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-pin",
-  "version": "0.2.0",
-  "description": "DSH web plugin: pin conversations (缃《) to the top of each workspace group inside the left workspace list.",
+  "version": "0.2.1",
+  "description": "DSH web plugin: pin conversations (置顶) to the top of each workspace group, keep groups sorted by recency, and AI re-title stale conversations.",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -28,8 +28,37 @@
     "client": {
       "inject": [],
       "platform": "web"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.1.0-rc.7": "compatible"
+      }
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lstalu/dsh-session-pin"
+  },
+  "homepage": "https://github.com/Lstalu/dsh-session-pin",
+  "bugs": {
+    "url": "https://github.com/Lstalu/dsh-session-pin/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "workspace",
+    "session",
+    "pin",
+    "置顶",
+    "rename",
+    "retitle",
+    "ai",
+    "manage"
+  ],
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
     "@deepseek-ai/dsh-client-runtime": "^0.1.0-rc.7",
@@ -38,4 +67,3 @@
   },
   "license": "MIT"
 }
-
