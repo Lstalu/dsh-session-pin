@@ -105,6 +105,34 @@ It returns `already patched` when done, `applied` after writing, and **aborts (e
 - If you're on a different DSH version and the auto-patch aborts, the patch needs to be re-based for that bundle — open an issue with your DSH version and the abbreviated `client.js` header.
 - Pinning is stored per-session-id in browser localStorage; it is per-account/browser, not synced to the host.
 
+---
+
+## Contributing / 发版注意事项
+
+Two release-time gotchas that bit this repo before — follow these when tagging a new version:
+
+1. **Never rewrite `package.json` with PowerShell `Set-Content -Encoding utf8`.** On Windows PowerShell that writes a **UTF-8 BOM** (which makes DSH's `JSON.parse` fail at boot and crashes the server) and also **mojibakes** any Chinese text (e.g. `置顶` → `缃嫥《`). Use your editor, or write no-BOM UTF-8 explicitly:
+
+    ```powershell
+    [System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding $false))
+    ```
+
+    After any write, verify: `node -e "JSON.parse(require('fs').readFileSync('package.json','utf8'))"` and check the content has no BOM (first 3 bytes are not `EF BB BF`).
+
+2. **Pushing over a China-network proxy / `ghfast` mirror.** A `ghfast.top`-style `url.*.insteadOf` rewrite is read-only and *cannot* push; direct `https://github.com` HTTPS git is often connection-reset. Push through the local VPN's HTTP proxy, temporarily disabling the rewrite, then restore it:
+
+    ```powershell
+    git config --global --unset url.https://ghfast.top/https://github.com/.insteadof
+    git -C . -c http.proxy=http://127.0.0.1:2081 push
+    git config --global url."https://ghfast.top/https://github.com/".insteadOf "https://github.com/"
+    ```
+
+    (The proxy host/port (`127.0.0.1:2081`) is whatever your VPN client exposes; check it with `Test-NetConnection 127.0.0.1 -Port 2081`.)
+
+Also note: this plugin legitimately patches the official DSH bundle (`node:fs` write + `node:child_process` run `node --check`), so DSH STORE classifies it **high-permission / `user-reviewed`** (per-install confirm), not auto-approved `source-verified`.
+
+---
+
 ## License
 
 MIT
