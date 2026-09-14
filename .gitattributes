@@ -1,0 +1,7 @@
+# Normalize line endings in the repository (Windows checkouts with
+# core.autocrlf=true must not corrupt the byte-exact upstream fixtures).
+* text=auto eol=lf
+
+# Pristine upstream bundles kept for tests/patch-fixtures.test.mjs:
+# their SHA-256 is asserted, so git must never touch a byte of them.
+fixtures/client-*.js -text -diff

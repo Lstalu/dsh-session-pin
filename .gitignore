@@ -5,4 +5,5 @@ dist/
 .DS_Store
 .bak-session-pin
 *.bak-session-pin
-test-*.mjs
+# scratch scripts at the repo root (tests/ is tracked on purpose)
+/test-*.mjs
