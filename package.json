@@ -1,7 +1,7 @@
 {
   "name": "dsh-session-pin",
   "version": "0.3.0",
-  "description": "DSH web plugin: pin conversations (置顶) to the top of each workspace group, keep groups sorted by recency, and AI re-title stale conversations.",
+  "description": "DSH web plugin: a Manage-workspace panel with content-based AI rename (manual + auto after 1 day idle), built on DSH's native pinning (workspaces.pinSession / pinnedSessionIds).",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/types/index.d.ts",
@@ -19,12 +19,10 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "docs/acceptance.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "node tests/patch-fixtures.test.mjs",
-    "audit": "node lib/patch-official.mjs --audit"
+    "test": "node tests/plugin.test.mjs"
   },
   "dsh": {
     "bundle": {
@@ -33,13 +31,6 @@
     "client": {
       "inject": [],
       "platform": "web"
-    },
-    "compatibility": {
-      "dshReleases": {
-        "0.1.0-rc.7": "compatible",
-        "0.1.0-rc.8": "compatible",
-        "0.1.5-rc.1": "compatible"
-      }
     }
   },
   "repository": {
@@ -57,20 +48,16 @@
     "deepseek-harness",
     "dsh",
     "dsh-plugin",
-    "workspace",
     "session",
-    "pin",
-    "置顶",
     "rename",
     "retitle",
     "ai",
-    "manage"
+    "manage",
+    "pin",
+    "置顶"
   ],
+  "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-client-runtime": ">=0.1.0-rc.7",
-    "@deepseek-ai/dsh-client-ui-slots": ">=0.1.0-rc.7",
-    "react": "^18.2.0"
-  },
-  "license": "MIT"
+    "@deepseek-ai/cordis": "~4.2.0-alpha.1"
+  }
 }
