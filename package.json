@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-pin",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "DSH web plugin: a Manage-workspace panel with content-based AI rename (manual + auto after 1 day idle), built on DSH's native pinning (workspaces.pinSession / pinnedSessionIds).",
   "type": "module",
   "main": "lib/index.js",
@@ -58,6 +58,6 @@
   ],
   "license": "MIT",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0-alpha.1"
+    "@deepseek-ai/cordis": "~4.3.0"
   }
 }

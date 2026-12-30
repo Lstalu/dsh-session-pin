@@ -41,7 +41,8 @@ dsh plugin --profile web add <本目录或包名>
 
 | DSH | 状态 |
 | --- | --- |
-| `0.3.0-rc.5` | ✅ 当前适配目标（契约测试已对齐；尚未重装进 profile 做实机验收） |
+| `0.4.0-rc.2` | ✅ 当前适配目标（host 路由 / 客户端 slot / workspaces 快照契约已核对） |
+| `0.3.0-rc.5` | ✅ API 契约相同 |
 | `0.2.3-alpha.2` | ✅ API 契约相同 |
 | `0.1.x` | ❌ 不再支持（那一代没有 `workspaces.pinSession`，靠打补丁实现置顶） |
 
@@ -126,7 +127,8 @@ Then restart `dsh web` — the browser half (`lib/client.js`) is served at boot.
 
 | DSH | Status |
 | --- | --- |
-| `0.3.0-rc.5` | ✅ current target (contract tests aligned; not yet re-installed into a profile for a live GUI run) |
+| `0.4.0-rc.2` | ✅ current target (host route / client slots / workspaces snapshot contracts checked) |
+| `0.3.0-rc.5` | ✅ same API contracts |
 | `0.2.3-alpha.2` | ✅ same API contracts |
 | `0.1.x` | ❌ unsupported (no `workspaces.pinSession`; pinning needed a bundle patch) |
 

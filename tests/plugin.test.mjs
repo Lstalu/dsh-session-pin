@@ -4,10 +4,10 @@ import { dirname, join } from 'node:path'
 import assert from 'node:assert/strict'
 
 /**
- * dsh-session-pin 0.3.0 — 双边契约测试（DSH 0.3.0-rc.5）
+ * dsh-session-pin 0.3.1 — 双边契约测试（DSH 0.4.0-rc.2）
  *
  * 覆盖两件事，正好对应适配后的两个半边：
- *  1. 浏览器半边（lib/client.js）：注册到 rc5 真实存在的两个 slot，置顶
+ *  1. 浏览器半边（lib/client.js）：注册到 0.4 真实存在的两个 slot，置顶
  *     **只** 读 host 快照 `pinnedSessionIds`、**只** 调 `workspaces.pinSession/
  *     unpinSession`；effect disposer 能清掉两个定时器；rail（wide=false）
  *     首帧不含文字标签。
@@ -15,8 +15,8 @@ import assert from 'node:assert/strict'
  *     `sessionTitle.refresh`；参数校验、同源防护、错误状态码、以及
  *     `ctx.effect(() => webServer.register(...))` 生命周期托管。
  *
- * 注意：rc5 的 `webServer.register()` 只返回 disposer、不自己挂 ctx.effect，
- * 所以这里的 host stub 会像真实 rc5 一样对重复路由抛错，并且只有通过
+ * 注意：0.4 的 `webServer.register()` 同样只返回 disposer、不自己挂 ctx.effect，
+ * 所以这里的 host stub 会像真实宿主一样对重复路由抛错，并且只有通过
  * `ctx.effect` 注册的路由才会在 dispose 时被移除。
  *
  * 运行：node tests/plugin.test.mjs
